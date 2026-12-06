@@ -15,7 +15,7 @@ const { BOT_TOKEN, GEMINI_API_KEY, DATABASE_URL } = process.env;
 const ADMIN_ID = Number(process.env.ADMIN_ID);
 const PORT = Number(process.env.PORT) || 3000;
 const TZ = process.env.TIMEZONE || 'Asia/Tashkent';
-const DEFAULT_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+const DEFAULT_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 
 if (!BOT_TOKEN || !DATABASE_URL || !ADMIN_ID) {
   console.error('❌ .env faylida BOT_TOKEN, DATABASE_URL va ADMIN_ID to‘ldirilishi shart.');
@@ -920,7 +920,7 @@ async function aiSettings(ctx) {
     [ADM_HOME]]));
 }
 const SETTING_RULES = {
-  gemini_model: { ask: 'Yangi model nomini yuboring (masalan: gemini-3.5-flash-lite)', ok: (v) => /^[A-Za-z0-9._-]{3,60}$/.test(v) },
+  gemini_model: { ask: 'Yangi model nomini yuboring (masalan: gemini-2.5-flash)', ok: (v) => /^[A-Za-z0-9._-]{3,60}$/.test(v) },
   ai_temperature: { ask: 'Temperature (0 dan 2 gacha, masalan 0.4)', ok: (v) => Number.isFinite(Number(v)) && Number(v) >= 0 && Number(v) <= 2 },
   max_audio_mb: { ask: 'Voice/audio maksimal hajmi MB (1–20)', ok: (v) => /^\d+$/.test(v) && Number(v) >= 1 && Number(v) <= 20 },
   daily_ai_limit: { ask: 'Bir foydalanuvchi uchun kunlik AI limiti (1–1000)', ok: (v) => /^\d+$/.test(v) && Number(v) >= 1 && Number(v) <= 1000 },
