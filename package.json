@@ -1,0 +1,20 @@
+{
+  "name": "ielts-multilevel-2004-ultimate-ai",
+  "version": "1.0.0",
+  "description": "IELTS & MULTI-LEVEL 2004 ULTIMATE AI - Telegram bot (Telegraf + PostgreSQL + Gemini)",
+  "main": "2004.js",
+  "scripts": {
+    "start": "node 2004.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "@google/genai": "^1.52.0",
+    "dotenv": "^16.4.5",
+    "pg": "^8.23.1",
+    "telegraf": "^4.16.3"
+  }
+}
